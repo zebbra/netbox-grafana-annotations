@@ -21,9 +21,9 @@
         {% if e.summary %}<div class="text-secondary">{{ e.summary }}</div>{% endif %}
         <div class="text-secondary small">
           {% if e.end %}
-            {{ e.start|date:"SHORT_DATETIME_FORMAT" }} – {{ e.end|date:"SHORT_DATETIME_FORMAT" }}
+            {{ e.start|isodatetime:"minutes" }} – {{ e.end|isodatetime:"minutes" }}
           {% else %}
-            {{ e.start|date:"SHORT_DATE_FORMAT" }}
+            {{ e.start|isodate }}
           {% endif %}
           {% if show_tags %}
             {% for t in e.tags %}<span class="badge text-bg-secondary ms-1">{{ t }}</span>{% endfor %}
